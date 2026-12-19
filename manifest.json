@@ -1,0 +1,217 @@
+{
+  "id": "opentodo-tasks",
+  "name": "OpenTodo Tasks",
+  "version": "1.0.2",
+  "description": "Shows tasks from your own self-hosted OpenTodo server: Today (with overdue), Upcoming, the Inbox, all open tasks or a saved list view, filtered by project or label. Publishes shared states such as 'something is overdue' and per-project counts for conditions. Unofficial; reads the OpenTodo HTTP API with a read-only API token.",
+  "author": "aoedk",
+  "license": "MIT",
+  "minAppVersion": "1.16.0",
+  "moduleType": "opentodo-tasks",
+  "category": "Personal",
+  "icon": "ListChecks",
+  "defaultConfig": {
+    "title": "",
+    "showTitle": true,
+    "showCount": true,
+    "list": "today",
+    "viewName": "",
+    "upcomingDays": 7,
+    "projects": "",
+    "includeSubprojects": true,
+    "labels": "",
+    "hideSubtasks": false,
+    "hideNoDate": false,
+    "groupBy": "auto",
+    "maxItems": 12,
+    "showProject": true,
+    "showLabels": false,
+    "showUpdated": false,
+    "compact": false
+  },
+  "defaultSize": {
+    "w": 520,
+    "h": 560
+  },
+  "defaultStyle": {
+    "padding": 18,
+    "backgroundColor": "rgba(0, 0, 0, 0.45)"
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "list": {
+        "type": "string",
+        "title": "List",
+        "description": "Today includes overdue tasks, as in the app. Saved view: one of your list views in OpenTodo.",
+        "ui:widget": "select",
+        "enum": ["today", "upcoming", "inbox", "all", "view"],
+        "enumLabels": ["Today", "Upcoming", "Inbox", "All open tasks", "Saved view"],
+        "ui:group": "Content"
+      },
+      "viewName": {
+        "type": "string",
+        "title": "Saved view",
+        "description": "Only for the list 'Saved view': its name exactly as in OpenTodo (or its id)",
+        "ui:widget": "text",
+        "ui:placeholder": "Groceries",
+        "ui:group": "Content"
+      },
+      "upcomingDays": {
+        "type": "number",
+        "title": "Upcoming: days ahead",
+        "description": "Counting today. Overdue tasks are always shown first.",
+        "minimum": 1,
+        "maximum": 60,
+        "ui:widget": "slider",
+        "ui:step": 1,
+        "ui:group": "Content"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "description": "Empty = the list's name",
+        "ui:widget": "text",
+        "ui:placeholder": "Today",
+        "ui:group": "Content"
+      },
+      "showTitle": {
+        "type": "boolean",
+        "title": "Show title",
+        "ui:widget": "toggle",
+        "ui:group": "Content"
+      },
+      "showCount": {
+        "type": "boolean",
+        "title": "Show number of open and overdue tasks",
+        "ui:widget": "toggle",
+        "ui:group": "Content"
+      },
+      "projects": {
+        "type": "string",
+        "title": "Only these projects",
+        "description": "Project names exactly as in OpenTodo, one per line or comma-separated. Empty = all projects and the Inbox.",
+        "ui:widget": "textarea",
+        "ui:group": "Filter"
+      },
+      "includeSubprojects": {
+        "type": "boolean",
+        "title": "Include sub-projects",
+        "ui:widget": "toggle",
+        "ui:group": "Filter"
+      },
+      "labels": {
+        "type": "string",
+        "title": "Only tasks with these labels",
+        "description": "Label names, one per line or comma-separated. A task with any of them is shown. Empty = no label filter.",
+        "ui:widget": "textarea",
+        "ui:group": "Filter"
+      },
+      "hideSubtasks": {
+        "type": "boolean",
+        "title": "Hide subtasks",
+        "ui:widget": "toggle",
+        "ui:group": "Filter"
+      },
+      "hideNoDate": {
+        "type": "boolean",
+        "title": "Hide tasks without a date",
+        "ui:widget": "toggle",
+        "ui:group": "Filter"
+      },
+      "groupBy": {
+        "type": "string",
+        "title": "Group by",
+        "description": "Automatic: by day for Today and Upcoming, no groups otherwise",
+        "ui:widget": "select",
+        "enum": ["auto", "none", "day", "project"],
+        "enumLabels": ["Automatic", "No groups", "Day", "Project"],
+        "ui:group": "Appearance"
+      },
+      "maxItems": {
+        "type": "number",
+        "title": "Show at most",
+        "minimum": 1,
+        "maximum": 50,
+        "ui:widget": "slider",
+        "ui:step": 1,
+        "ui:group": "Appearance"
+      },
+      "showProject": {
+        "type": "boolean",
+        "title": "Show project name",
+        "ui:widget": "toggle",
+        "ui:group": "Appearance"
+      },
+      "showLabels": {
+        "type": "boolean",
+        "title": "Show labels",
+        "ui:widget": "toggle",
+        "ui:group": "Appearance"
+      },
+      "showUpdated": {
+        "type": "boolean",
+        "title": "Show time of last update",
+        "ui:widget": "toggle",
+        "ui:group": "Appearance"
+      },
+      "compact": {
+        "type": "boolean",
+        "title": "Compact layout",
+        "ui:widget": "toggle",
+        "ui:group": "Appearance"
+      }
+    }
+  },
+  "settingsSchema": {
+    "type": "object",
+    "properties": {
+      "serverUrl": {
+        "type": "string",
+        "title": "OpenTodo server address",
+        "description": "As you open OpenTodo in a browser, seen from the Home Screens hub, e.g. http://192.168.1.20:8080 or https://todo.example.com. Use an IP address if the hub runs in Docker (.local names often don't resolve there).",
+        "ui:widget": "text",
+        "ui:placeholder": "http://192.168.1.20:8080",
+        "default": ""
+      },
+      "pollSeconds": {
+        "type": "number",
+        "title": "Refresh every (seconds)",
+        "minimum": 30,
+        "maximum": 1800,
+        "ui:widget": "slider",
+        "ui:step": 30,
+        "default": 120
+      }
+    }
+  },
+  "secrets": [
+    {
+      "key": "api_token",
+      "label": "OpenTodo API token",
+      "description": "In OpenTodo: Settings → Integrations → API tokens → New token. Access 'Read' is enough. Paste the token (starts with ot_).",
+      "required": true,
+      "placeholder": "ot_…"
+    }
+  ],
+  "allowedDomains": ["*"],
+  "permissions": ["network", "secrets", "localNetwork"],
+  "translations": {
+    "en-US": "translations/en-US.json",
+    "da-DK": "translations/da-DK.json"
+  },
+  "providesState": [
+    { "key": "today_count", "label": "Tasks in Today", "sampleValues": ["0", "3", "8"] },
+    { "key": "overdue_count", "label": "Overdue tasks", "sampleValues": ["0", "1", "2"] },
+    { "key": "any_overdue", "label": "Something is overdue", "sampleValues": ["true", "false"] },
+    { "key": "inbox_count", "label": "Tasks in the Inbox", "sampleValues": ["0", "4"] },
+    { "key": "next_title", "label": "Next task (title)" },
+    { "key": "next_due", "label": "Next task (due, ISO)" },
+    { "key": "status", "label": "Connection", "sampleValues": ["ok", "problem"] }
+  ],
+  "exports": {
+    "component": "default",
+    "stateProvider": "StateProvider"
+  },
+  "dataRequirements": [],
+  "prefetchUrl": null
+}

@@ -1,0 +1,22 @@
+{
+  "name": "hs-opentodo-tasks",
+  "version": "1.0.2",
+  "description": "Home Screens plugin: tasks from a self-hosted OpenTodo server",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite build && (vite build --watch & npx -y serve@latest . -l 5173 --cors --no-clipboard)",
+    "build": "vite build",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "package": "npm run build && sh scripts/package.sh"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^4.1.10"
+  }
+}
